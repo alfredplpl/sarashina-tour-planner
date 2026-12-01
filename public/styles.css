@@ -97,6 +97,11 @@ legend { padding: 0; margin-bottom: 8px; }
 .stop-detail { color: var(--muted); font-size: .94rem; }
 .tips { padding: 13px 14px; background: #f5f8fa; border-radius: 8px; }
 .tips ul { margin: 0; padding-left: 1.3rem; }
+.sources, #itinerary .search-note { margin-top: 15px; }
+.sources h4 { margin: 0 0 5px; }
+.sources ul { margin: 0; padding-left: 1.3rem; }
+.sources a { color: var(--blue); text-underline-offset: 3px; }
+.search-note { color: var(--muted); font-size: .875rem; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); border-top: 1px solid var(--border); padding-block: 15px; font-size: .8rem; }
 .footer a { text-underline-offset: 4px; }
 

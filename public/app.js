@@ -21,7 +21,7 @@ function showMessage(node, text = '') {
   node.textContent = text;
 }
 
-function renderPlan(plan) {
+function renderPlan(plan, search) {
   const intro = [
     element('h3', plan.title),
     element('p', plan.summary),
@@ -51,7 +51,33 @@ function renderPlan(plan) {
   for (const tip of plan.tips) tipsList.append(element('li', tip));
   tips.append(element('h4', '出発前に確認すること'), tipsList);
   lines.push('', '出発前に確認すること', ...plan.tips.map((tip) => '・' + tip));
-  itinerary.replaceChildren(...intro, ...days, tips);
+  const content = [...intro, ...days, tips];
+  if (search?.status === 'used') {
+    const references = element('section', '', 'sources');
+    const heading = 'Web検索で参照したページ';
+    const list = element('ul');
+    lines.push('', heading);
+    for (const source of search.sources) {
+      const link = element('a', source.title);
+      link.href = source.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const item = element('li');
+      item.append(link);
+      list.append(item);
+      lines.push('・' + source.title + ' ' + source.url);
+    }
+    references.append(element('h4', heading), list);
+    content.push(references);
+  } else {
+    const searchMessages = {
+      empty: '参考になる検索結果が見つからなかったため、Sarashinaの情報で旅程を作成しました。',
+      unavailable: 'Web検索に接続できなかったため、Sarashinaの情報で旅程を作成しました。',
+    };
+    const notice = searchMessages[search?.status];
+    if (notice) content.push(element('p', notice, 'search-note'));
+  }
+  itinerary.replaceChildren(...content);
   copyText = lines.join('\n');
   empty.hidden = true;
   itinerary.hidden = false;
@@ -83,7 +109,7 @@ form.addEventListener('submit', async (event) => {
   submit.disabled = true;
   planContent.setAttribute('aria-busy', 'true');
   showMessage(error);
-  showMessage(status, 'Sarashinaが旅程を考えています。');
+  showMessage(status, '旅程を作成しています。');
   planTitle.focus();
   try {
     const response = await fetch('/api/plan', {
@@ -97,7 +123,7 @@ form.addEventListener('submit', async (event) => {
       showMessage(status);
       return;
     }
-    renderPlan(data.itinerary);
+    renderPlan(data.itinerary, data.search);
     showMessage(status, '旅程ができました。');
   } catch {
     showMessage(status);
