@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="行き先と旅の好みから、Sarashinaが日ごとの旅程を提案します。">
+  <title>Sarashina 旅プランナー</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Sarashina 旅プランナーのホーム"><span class="brand-mark" aria-hidden="true">✦</span>Sarashina <span class="brand-sub">旅プランナー</span></a>
+      <a class="header-link" href="#planner">旅の計画を立てる</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div>
+          <h1 id="hero-title">次の旅を、<br>あなたらしく。</h1>
+          <p>行き先と旅の好みを伝えると、<br>Sarashinaが日ごとの旅程を提案します。</p>
+        </div>
+        <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Sh%C5%8Dji_(2015-10-26).jpg">精進湖と富士山 · Alpsdake</a>
+      </div>
+    </section>
+
+    <div class="wrap workspace" id="planner">
+      <section class="card form-card" aria-labelledby="form-title">
+        <h2 id="form-title">旅の条件</h2>
+        <form id="trip-form">
+          <div class="form-grid">
+            <label>行き先 <span class="required">必須</span><input name="destination" placeholder="例：京都、金沢、札幌" maxlength="90" required></label>
+            <label>出発地 <span class="optional">任意</span><input name="origin" placeholder="例：東京駅" maxlength="90"></label>
+            <label>日数<select name="days">
+              <option value="1">1日（日帰り）</option><option value="2">2日間</option><option value="3" selected>3日間</option><option value="4">4日間</option><option value="5">5日間</option><option value="6">6日間</option><option value="7">7日間</option>
+            </select></label>
+            <label>人数<select name="travelers">
+              <option value="1">1人</option><option value="2" selected>2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option><option value="6">6人</option><option value="7">7人</option><option value="8">8人</option><option value="9">9人</option><option value="10">10人</option>
+            </select></label>
+            <label class="wide">予算（1人あたり・円） <span class="optional">任意</span><input name="budget" type="number" min="1000" max="10000000" step="1" inputmode="numeric" placeholder="例：50000"></label>
+          </div>
+
+          <fieldset>
+            <legend>旅の好み <span class="optional">複数選択可</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="interests" value="グルメ"><span>グルメ</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="自然・絶景"><span>自然・絶景</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="歴史・文化"><span>歴史・文化</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="温泉"><span>温泉</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="街歩き"><span>街歩き</span></label>
+              <label class="chip"><input type="checkbox" name="interests" value="家族旅行"><span>家族旅行</span></label>
+            </div>
+          </fieldset>
+
+          <label for="notes">その他の希望 <span class="optional">任意</span></label>
+          <textarea id="notes" name="notes" maxlength="500" rows="3" placeholder="例：4月に旅行。車を使わず、ゆっくり回りたい。"></textarea>
+          <button class="primary" type="submit"><span aria-hidden="true">✦</span> 旅程をつくる</button>
+        </form>
+      </section>
+
+      <section class="card plan-card" aria-labelledby="plan-title">
+        <div class="plan-header">
+          <h2 id="plan-title" tabindex="-1">旅のプラン</h2>
+          <button type="button" id="copy" class="secondary" hidden>旅程をコピー</button>
+        </div>
+        <p id="status" class="status" role="status" hidden></p>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div id="plan-content" aria-busy="false">
+          <div id="empty" class="empty">
+            <span class="empty-icon" aria-hidden="true">⌖</span>
+            <h3>旅程はここに表示されます</h3>
+            <p>行き先を決めて、旅程をつくってみましょう。</p>
+          </div>
+          <div id="itinerary" hidden></div>
+        </div>
+        <p class="plan-note">料金は目安です。営業時間や運行情報は出発前に公式サイトでご確認ください。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Sarashina 旅プランナー</span>
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">写真ライセンス · CC BY-SA 4.0</a>
+  </footer>
+</body>
+</html>
